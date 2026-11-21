@@ -1,8 +1,15 @@
-langgraph
-langchain
-langchain-groq
-langchain-community
-chromadb
-streamlit
-python-dotenv
-sqlalchemy
+# Framework de agentes
+langgraph==1.2.16
+langchain-core==1.6.12
+# LLM (Groq) y embeddings (Google Gemini API)
+langchain-groq==1.1.3
+langchain-google-genai==4.4.2
+pydantic==2.14.1
+# Interfaz, dashboard y configuración
+streamlit==1.66.0
+pandas==3.0.6
+python-dotenv==1.2.4
+# Observabilidad: trazas OpenTelemetry hacia Grafana
+opentelemetry-sdk==1.45.1
+opentelemetry-exporter-otlp-proto-http==1.45.1
+openinference-instrumentation-langchain==0.1.90

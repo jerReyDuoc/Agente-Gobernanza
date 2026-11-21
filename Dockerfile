@@ -9,4 +9,6 @@ COPY . .
 
 EXPOSE 8501
 
-CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+# Al iniciar: crea la base de datos, construye el índice normativo (requiere GOOGLE_API_KEY)
+# y levanta la interfaz.
+CMD ["sh", "-c", "python data/seed.py && python -m agent_app.ingest && streamlit run app.py --server.port=8501 --server.address=0.0.0.0"]

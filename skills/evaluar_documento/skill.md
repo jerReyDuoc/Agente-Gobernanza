@@ -16,9 +16,9 @@ si cumple con la Ley 21.719 de Chile y los principios de la ISO 42001.
 2. **Finalidad**: Debe estar determinada, explícita y legítima. Prohibido "cualquier finalidad".
 3. **Proporcionalidad**: Solo se recogen datos adecuados y necesarios para la finalidad.
 4. **Información al titular**: Debe mencionar el responsable del tratamiento, la base legal,
-   los plazos de conservación y los derechos ARCOP.
-5. **Derechos ARCOP**: Debe informar al titular sobre sus derechos de Acceso, Rectificación,
-   Cancelación, Oposición y Portabilidad, y cómo ejercerlos.
+   los plazos de conservación y los derechos del titular.
+5. **Derechos del titular**: Debe informar sus derechos de Acceso, Rectificación, Supresión,
+   Oposición, Portabilidad y Bloqueo, cómo ejercerlos y el plazo de respuesta (30 días corridos).
 6. **Revocabilidad**: El titular debe poder revocar el consentimiento en cualquier momento.
 
 ### B. Principios de la ISO 42001
@@ -44,7 +44,7 @@ si cumple con la Ley 21.719 de Chile y los principios de la ISO 42001.
     "finalidad": "OK / FALLA: motivo",
     "proporcionalidad": "OK / FALLA: motivo",
     "informacion_titular": "OK / FALLA: motivo",
-    "derechos_arcop": "OK / FALLA: motivo",
+    "derechos_titular": "OK / FALLA: motivo",
     "revocabilidad": "OK / FALLA: motivo"
   },
   "hallazgos_iso_42001": {

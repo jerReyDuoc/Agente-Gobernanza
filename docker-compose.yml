@@ -1,0 +1,18 @@
+# Stack de observabilidad local: Grafana + Tempo (trazas) + Loki + Prometheus + OTel Collector.
+# El agente envía las trazas por OTLP HTTP al puerto 4318; Grafana queda en http://localhost:3000
+services:
+  lgtm:
+    image: grafana/otel-lgtm
+    container_name: lgtm-gobernanza
+    ports:
+      - "3000:3000"   # Grafana
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    volumes:
+      - lgtm-data:/data
+      # Dashboard provisionado: se carga solo al iniciar
+      - ./dashboards/provider.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/agente-gobernanza.yaml:ro
+      - ./dashboards/agente-gobernanza.json:/custom-dashboards/agente-gobernanza.json:ro
+
+volumes:
+  lgtm-data:

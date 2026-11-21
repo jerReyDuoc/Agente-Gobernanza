@@ -1,8 +1,9 @@
 # Skill: Tramitación de Registro RoPA
 
 ## Propósito
-Crear el Registro de Actividades de Tratamiento (RoPA) exigido por el art. 14 de la
-Ley 21.719 y la cláusula 7.5 de la ISO 42001. El RoPA documenta formalmente cada
+Crear el Registro de Actividades de Tratamiento (RoPA), evidencia documental del principio de
+responsabilidad de la Ley 21.719 (el responsable debe poder demostrar que cumple) y de la
+información documentada que exige la cláusula 7.5 de la ISO 42001. El RoPA documenta formalmente cada
 actividad de tratamiento de datos que realiza la organización.
 
 ## Datos obligatorios del acta
@@ -26,5 +27,5 @@ actividad de tratamiento de datos que realiza la organización.
 2. Documento HTML renderizable del acta.
 
 ## Referencias normativas
-- Ley 21.719, art. 14: Registro de actividades de tratamiento.
+- Ley 21.719: principio de responsabilidad (demostrar el cumplimiento).
 - ISO 42001, cláusula 7.5: Información documentada.

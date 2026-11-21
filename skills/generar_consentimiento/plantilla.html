@@ -1,11 +1,50 @@
 <!DOCTYPE html>
-<html>
-<head><title>Consentimiento Ley 21.719</title></head>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consentimiento informado - Ley 21.719</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; color: #333; line-height: 1.5; }
+        h1 { color: #1a4d80; border-bottom: 2px solid #1a4d80; padding-bottom: 8px; }
+        h2 { color: #1a4d80; font-size: 1.05em; margin-top: 22px; }
+        .firma { margin-top: 50px; }
+        .firma p { border-top: 1px solid #333; width: 300px; padding-top: 6px; }
+    </style>
+</head>
 <body>
-    <h1>Documento de Consentimiento Informado</h1>
-    <p>Yo, <strong>{{nombre}}</strong>, autorizo a la empresa para el tratamiento de mis datos personales con la siguiente finalidad: <strong>{{finalidad}}</strong>.</p>
-    <p>Declaro haber sido informado sobre mis derechos ARCOP según la Ley 21.719.</p>
-    <br>
-    <p>Firma: _________________</p>
+    <h1>Consentimiento informado para el tratamiento de datos personales</h1>
+
+    <p>Yo, <strong>{{nombre}}</strong>, de manera libre, previa, informada, específica e inequívoca,
+    autorizo a <strong>{{empresa}}</strong> (en adelante, "el responsable") a tratar mis datos
+    personales con la siguiente finalidad específica: <strong>{{finalidad}}</strong>.</p>
+
+    <h2>1. Responsable del tratamiento</h2>
+    <p>{{empresa}}. Contacto para temas de protección de datos: privacidad@empresa.cl</p>
+
+    <h2>2. Finalidad y datos tratados</h2>
+    <p>Los datos se utilizarán exclusivamente para la finalidad indicada y no serán tratados para
+    fines incompatibles. Solo se tratarán los datos necesarios y pertinentes para dicha finalidad.</p>
+
+    <h2>3. Plazo de conservación</h2>
+    <p>Los datos se conservarán mientras sean necesarios para cumplir la finalidad indicada o hasta
+    que revoque este consentimiento, salvo obligación legal de conservarlos.</p>
+
+    <h2>4. Derechos del titular</h2>
+    <p>Conforme a la Ley 21.719, puedo ejercer mis derechos de Acceso, Rectificación, Supresión,
+    Oposición, Portabilidad y Bloqueo escribiendo a privacidad@empresa.cl. El responsable debe
+    responder dentro de 30 días corridos. Si no responde o rechaza mi solicitud, puedo reclamar ante
+    la Agencia de Protección de Datos Personales.</p>
+
+    <h2>5. Revocación</h2>
+    <p>Puedo revocar este consentimiento en cualquier momento, por el mismo medio en que lo otorgué
+    o escribiendo a privacidad@empresa.cl, sin efecto retroactivo.</p>
+
+    <h2>6. Seguridad</h2>
+    <p>El responsable aplica medidas técnicas y organizativas para proteger la confidencialidad,
+    integridad y disponibilidad de mis datos.</p>
+
+    <div class="firma">
+        <p>Firma del titular</p>
+    </div>
 </body>
 </html>

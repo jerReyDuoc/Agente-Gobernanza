@@ -1,3 +1,14 @@
-env
-.env
+# Entorno y secretos
+env/
 venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Datos generados (se recrean con data/seed.py y agent_app/ingest.py)
+empresa_gobernanza.db
+vectorstore/
+# Registros de ejecución (contienen conversaciones; no se versionan)
+observabilidad.db

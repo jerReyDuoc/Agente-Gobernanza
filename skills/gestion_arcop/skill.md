@@ -1,38 +1,44 @@
-# Skill: Gestión de Derechos ARCOP
+# Skill: Gestión de Derechos del Titular (ARCOP / Ley 21.719)
 
 ## Propósito
-Gestionar el ciclo de vida completo de las solicitudes de derechos ARCOP que los titulares
-ejercen sobre sus datos personales, en cumplimiento de la Ley 21.719.
+Gestionar el ciclo de vida completo de las solicitudes de derechos que los titulares ejercen sobre
+sus datos personales, en cumplimiento de la Ley 21.719. Internamente el sistema usa el nombre
+histórico "ARCOP" (tabla `solicitudes_arcop`), pero registra los derechos con los nombres de la ley.
 
-## ¿Qué es ARCOP?
-- **A - Acceso**: El titular puede solicitar y obtener copia de los datos que la empresa tiene sobre él.
-- **R - Rectificación**: El titular puede corregir datos inexactos o incompletos.
-- **C - Cancelación**: El titular puede pedir la eliminación de sus datos cuando ya no sean necesarios.
-- **O - Oposición**: El titular puede oponerse al tratamiento de sus datos por motivos legítimos.
-- **P - Portabilidad**: El titular puede solicitar sus datos en un formato estructurado y reutilizable.
+## Derechos que se pueden registrar
+- **Acceso**: el titular obtiene confirmación y copia de los datos que la empresa tiene sobre él.
+- **Rectificación**: el titular corrige datos inexactos, desactualizados o incompletos.
+- **Supresión**: el titular pide eliminar sus datos (antes "cancelación"; el sistema acepta ese
+  término y lo registra como Supresión).
+- **Oposición**: el titular se opone a un tratamiento determinado.
+- **Portabilidad**: el titular recibe sus datos en un formato estructurado y reutilizable.
+- **Bloqueo**: suspensión temporal del tratamiento mientras se resuelve otra solicitud.
 
 ## Plazos legales (Ley 21.719)
-- **Plazo de respuesta**: 15 días hábiles desde la recepción de la solicitud.
-- **Prórroga excepcional**: 15 días adicionales por complejidad, con notificación al titular.
-- **Silencio administrativo**: Si no se responde en plazo, se entiende acogida la solicitud.
+- **Plazo de respuesta**: 30 días corridos desde la recepción de la solicitud.
+- **Prórroga**: una sola vez, por otros 30 días corridos, de forma justificada.
+- **Bloqueo temporal**: debe resolverse en 2 días hábiles.
+- **Incumplimiento**: si no se responde en plazo o se rechaza, el titular puede reclamar ante la
+  Agencia de Protección de Datos Personales.
 
 ## Estados del flujo de trabajo
-1. **Pendiente**: Solicitud recibida, aún no procesada.
-2. **En verificación**: Se está validando la identidad del titular.
-3. **En proceso**: Se está ejecutando la acción (eliminar, rectificar, etc.).
-4. **Resuelta**: La solicitud fue completada y notificada al titular.
-5. **Rechazada**: No se pudo acoger por motivos legales justificados.
+1. **Pendiente**: solicitud recibida, aún no procesada.
+2. **En verificación**: se valida la identidad del titular.
+3. **En proceso**: se ejecuta la acción (suprimir, rectificar, exportar, etc.).
+4. **Resuelta**: la solicitud fue completada y notificada al titular.
+5. **Rechazada**: no se pudo acoger por motivos legales justificados.
 
-## Reglas operativas
-1. Siempre verificar que el `titular_id` exista antes de registrar una solicitud.
-2. Registrar la fecha de solicitud automáticamente (default CURRENT_DATE).
-3. Al resolver, actualizar `fecha_resolucion` con la fecha actual.
+## Reglas operativas (implementadas en las herramientas)
+1. Verificar que el `titular_id` exista antes de registrar una solicitud.
+2. Registrar la fecha de solicitud automáticamente (fecha actual).
+3. Al cerrar (Resuelta o Rechazada), registrar `fecha_resolucion` con la fecha actual.
 4. Documentar en `observaciones` el motivo del rechazo o el detalle de la resolución.
-5. Alertar si una solicitud lleva más de 15 días sin resolver (posible incumplimiento legal).
+5. Priorizar las solicitudes vencidas (más de 30 días corridos sin cerrar) y luego las por vencer.
 
 ## Cómo procesar cada tipo de derecho
-- **Acceso** → Generar reporte completo de datos del titular (tratamientos, historial).
-- **Rectificación** → Solicitar documento de respaldo y actualizar la tabla `titulares`.
-- **Cancelación** → Eliminar/anonymizar datos, salvo obligación legal de conservación.
-- **Oposición** → Evaluar la base legal; si es interés legítimo, se puede acoger.
-- **Portabilidad** → Exportar datos en JSON o CSV estructurado.
+- **Acceso** → generar un reporte con los datos del titular (tratamientos, historial).
+- **Rectificación** → solicitar respaldo y actualizar la tabla `titulares`.
+- **Supresión** → eliminar o anonimizar los datos, salvo obligación legal de conservación.
+- **Oposición** → evaluar la base de licitud; si es interés legítimo, puede acogerse.
+- **Portabilidad** → exportar los datos en JSON o CSV estructurado.
+- **Bloqueo** → suspender el tratamiento hasta resolver la solicitud asociada.
